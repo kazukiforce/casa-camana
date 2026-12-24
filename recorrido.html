@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recorrido 360° de Casa Camaná</title><link rel="icon" href="icono.png">
+<meta name="description" content="Recorre en 360° un estudio para dos en el centro de Lima.">
+<meta name="theme-color" content="#1b1d1c">
+<meta property="og:title" content="Casa Camaná"><meta property="og:description" content="Recorre en 360° un estudio para dos en el centro de Lima."><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1b1d1c;color:#fff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+#v{position:fixed;inset:0;touch-action:none;cursor:grab}#v:active{cursor:grabbing}canvas{display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.b{position:fixed;background:rgba(24,27,26,.78);border-radius:10px}
+#nom{left:16px;top:calc(16px + env(safe-area-inset-top));padding:9px 16px;font-weight:600;margin:0;font-size:16px}
+#web{left:16px;top:calc(70px + env(safe-area-inset-top));padding:10px 16px;color:#fff;text-decoration:none;font-size:15px}#web:hover{background:#181b1a}
+#abre{right:16px;top:calc(16px + env(safe-area-inset-top));padding:0 16px;font-weight:600}#abre:hover{background:#181b1a}
+#plano{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:8px;width:118px}
+#plano svg{display:block;width:100%;height:auto;overflow:visible}
+#plano .m{fill:none;stroke:#fff;stroke-width:.07;stroke-linejoin:round}#plano .f{fill:rgba(255,255,255,.18)}
+#plano g[data-k]{cursor:pointer}#plano g[data-k] circle:last-child{fill:#fff}#plano g[aria-current=true] circle:last-child{fill:#ffb35c}
+#cono{fill:rgba(255,179,92,.55)}
+#tip,#st{left:50%;transform:translateX(-50%);padding:10px 16px;text-align:center;width:max-content;max-width:calc(100vw - 32px);pointer-events:none}
+#tip{bottom:calc(24px + env(safe-area-inset-bottom))}#st{top:50%}
+#nota{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;font-size:13px;text-shadow:0 1px 3px #000}
+#fail{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center}
+dialog{color:#1f2322;background:#fff;border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:min(860px,calc(100dvh - 24px));overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog header{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;border-bottom:1px solid #e3e5e3;z-index:1}
+h2{font-size:20px;margin:0}h3{display:flex;justify-content:space-between;font-size:17px;margin:26px 0 4px}#cierra{padding:0 14px;font-weight:600;border-radius:8px}#cierra:hover{background:#eef0ee}
+.c{padding:14px 20px 24px}.c>p{margin:0 0 6px}.tot{font-size:22px;font-weight:650}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #e9ebe9}
+li img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none;background:#f3f4f3}li div{flex:1;min-width:0}li b,li small{display:block}li a{color:#24594a;overflow-wrap:anywhere}li small{color:#59605d;font-size:13.5px}
+li p{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:560px){li{flex-wrap:wrap}li p{width:100%;padding-left:78px;text-align:left;display:flex;gap:8px;align-items:baseline}#plano{width:92px}#nota{max-width:46vw;text-align:right}#tip{bottom:calc(190px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<div id="v" role="application" aria-label="Recorrido en 360 grados. Flechas izquierda y derecha para girar, flecha arriba para avanzar."></div>
+<h1 id="nom" class="b">Casa Camaná</h1>
+<a id="web" class="b" href="index.html">← Ver la web</a>
+<button id="abre" class="b">Lista de productos</button>
+<div id="plano" class="b"><svg viewBox="-.1 -6.25 3.85 6.3" role="group" aria-label="Plano del estudio">
+<path class="m" d="M.72-.12H.12V-6.1H3.55V-.12H1.72M1.88-6.1V-5.55M1.88-4.75V-4.15H3.55"/>
+<path class="f" d="M.25-3.1H2.19V-1.55H.25ZM.14-6.09H1.86V-5.57H.7V-3.93H.14ZM3.11-3.09H3.5V-1.21H3.11ZM1.9-.72H2.96V-.3H1.9Z"/>
+<path id="cono" d="M0 0L-.75-1.15A1.4 1.4 0 0 1 .75-1.15Z"/>
+<g data-k="1" role="button" tabindex="0" aria-label="Ir a Ingreso"><circle cx="1.2" cy="-0.75" r=".48" fill="transparent"/><circle cx="1.2" cy="-0.75" r=".17"/></g><g data-k="2" role="button" tabindex="0" aria-label="Ir a Barra"><circle cx="2.5" cy="-1.9" r=".48" fill="transparent"/><circle cx="2.5" cy="-1.9" r=".17"/></g><g data-k="3" role="button" tabindex="0" aria-label="Ir a Paso a la cocina"><circle cx="1.75" cy="-3.75" r=".48" fill="transparent"/><circle cx="1.75" cy="-3.75" r=".17"/></g><g data-k="4" role="button" tabindex="0" aria-label="Ir a Cocina"><circle cx="1.3" cy="-4.85" r=".48" fill="transparent"/><circle cx="1.3" cy="-4.85" r=".17"/></g><g data-k="5" role="button" tabindex="0" aria-label="Ir a Baño"><circle cx="2.3" cy="-4.8" r=".48" fill="transparent"/><circle cx="2.3" cy="-4.8" r=".17"/></g></svg></div>
+<p id="tip" class="b">Arrastra para mirar. Toca un círculo del piso para avanzar.</p>
+<p id="st" class="b" role="status" hidden></p>
+<p id="nota">Imágenes referenciales de la propuesta</p>
+<div id="fail" hidden>Este navegador no puede mostrar el recorrido en 360°. Ábrelo en Chrome, Edge o Safari actualizado.</div>
+<dialog id="lista" aria-labelledby="lt"><header><h2 id="lt">Productos usados</h2><button id="cierra">Cerrar</button></header>
+<div class="c"><p class="tot">S/ 8.190.45</p><p>Solo productos, sin mano de obra, instalaciones ni materiales de pegado. Precios web sin tarjeta, consultados el 23 de diciembre de 2026; confirma precio y stock antes de comprar.</p>
+<section><h3>Pisos y paredes<span>S/ 2.289.80</span></h3><ul><li><img src="productos/piso.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Piso de habitación y cocina</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/121532526/piso-spc-tesun-oak-4-2-mm-18-2x122-cm-3-11-m2" target="_blank" rel="noopener">Piso SPC Tesun Oak 4.2 mm 18.2x122 cm 3.11 m2</a><small>Sodimac. 17.5 m² + 10 % de corte</small></div><p><b>S/ 912.10</b><small>7 cajas × 130.30</small></p></li>
+<li><img src="productos/porc.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Piso y muros del baño</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/147005341/porcelanato-cementicias-rusticas-siena-beige-60x60cm-1-44m2" target="_blank" rel="noopener">Porcelanato Cementicias/Rústicas Siena Beige 60x60cm 1.44m2</a><small>Sodimac. 13 m² + 10 % de corte</small></div><p><b>S/ 574.50</b><small>10 cajas × 57.45</small></p></li>
+<li><img src="productos/panel.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Pared detrás de la cama</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/135706475/wall-panel-wpc-cafe-claro-240x16-8cm-0-39m2-venta-por-unidad" target="_blank" rel="noopener">Wall Panel WPC Café Claro 240x16.8cm 0.39m2 - Venta por Unidad</a><small>Sodimac. 2.80 m de ancho</small></div><p><b>S/ 628.20</b><small>18 paneles × 34.90</small></p></li>
+<li><img src="productos/ceram.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Muro de cocina</b><a href="https://www.promart.pe/pared-lisa-blanca-20x30cm/p" target="_blank" rel="noopener">Pared Lisa Blanca 20x30cm Orange</a><small>Promart. 2.2 m² + corte</small></div><p><b>S/ 40.00</b><small>2 cajas × 20.00</small></p></li>
+<li><img src="productos/pintura.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Paredes y techo</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/113330605/pintura-latex-pato-mate-blanco-humo-4-gl" target="_blank" rel="noopener">Pintura Látex CPP Pato Mate Blanco Humo 4 Gl</a><small>Sodimac. 4 galones</small></div><p><b>S/ 135.00</b><small></small></p></li>
+</ul></section>
+<section><h3>Cocina<span>S/ 2.120.50</span></h3><ul><li><img src="productos/mueble.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Muebles bajos</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/156434015/mueble-de-cocina-glamy-80-cm-x-60-cm-2-puertas-sin-encimera" target="_blank" rel="noopener">Mueble de Cocina Glamy 80 cm x 60 cm 2 Puertas sin Encimera</a><small>Sodimac, vende Madesa. Van en L</small></div><p><b>S/ 298.00</b><small>2 módulos × 149.00</small></p></li>
+<li><img src="productos/melamina.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Tablero, repisas, barra, clóset y mesa de noche</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/118077963/Melamina-18mm-2.15x2.44m-Roble-Provenzal" target="_blank" rel="noopener">Melamina 18mm 7x8 Roble Provenzal Vesto</a><small>Sodimac. Falta sumar corte y armado</small></div><p><b>S/ 746.70</b><small>3 planchas × 248.90</small></p></li>
+<li><img src="productos/lavadero.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Lavadero</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/160336043/lavadero-negro-en-acero-inoxidable-39x37cm-lv-06" target="_blank" rel="noopener">LAVADERO NEGRO EN ACERO INOXIDABLE 39x37CM LV-06</a><small>Sodimac, vende Multikrac</small></div><p><b>S/ 217.00</b><small></small></p></li>
+<li><img src="productos/llave.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Grifería de cocina</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/144536727/monomado-de-cocina-macaron-negro" target="_blank" rel="noopener">Grifería de Cocina Monocomando Macaron</a><small>Sodimac</small></div><p><b>S/ 99.90</b><small></small></p></li>
+<li><img src="productos/induc.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Cocina de 2 hornillas</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/153981097/cocina-de-induccion-2-hornillas-raf" target="_blank" rel="noopener">Cocina de inducción 2 hornillas raf</a><small>Sodimac, vende Ceroimport. Portátil, sin instalación de gas</small></div><p><b>S/ 389.90</b><small></small></p></li>
+<li><img src="productos/frigo.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Frigobar</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/150699468/refrigeradora-hisense-90-litros-negro-rr121nb2a" target="_blank" rel="noopener">Frigobar Hisense 90 Litros Negro RR121NB2A.</a><small>Sodimac</small></div><p><b>S/ 369.00</b><small></small></p></li>
+</ul></section>
+<section><h3>Baño<span>S/ 1.736.90</span></h3><ul><li><img src="productos/combo.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Inodoro y mueble con lavatorio</b><a href="https://www.promart.pe/combo-orange-inodoro-one-piece-artico-blanco-vanitorio-milan-60cm-miel-9904361/p" target="_blank" rel="noopener">COMBO Orange: Inodoro one piece Ártico Blanco + Vanitorio Milan 60cm Miel</a><small>Promart</small></div><p><b>S/ 569.00</b><small></small></p></li>
+<li><img src="productos/llavebano.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Grifería de lavatorio</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/153633381/monocomando-decorela-denver-baja-para-lavatorio-negro" target="_blank" rel="noopener">Monocomando decorela denver baja para lavatorio negro</a><small>Sodimac, vende Decor Center</small></div><p><b>S/ 115.00</b><small></small></p></li>
+<li><img src="productos/espejo.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Espejo</b><a href="https://www.promart.pe/espejo-redondo-con-marco-metalico-negro-65cm/p" target="_blank" rel="noopener">Espejo Circular Orange 65 cm con Marco Metálico Negro</a><small>Promart</small></div><p><b>S/ 89.00</b><small></small></p></li>
+<li><img src="productos/ducha.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Ducha</b><a href="https://www.promart.pe/mezcladora-de-ducha-monocomando-con-salida-orange-oslo-negro-mate-158369/p" target="_blank" rel="noopener">Mezcladora de Ducha Monocomando Orange Oslo Negro Mate</a><small>Promart</small></div><p><b>S/ 239.00</b><small></small></p></li>
+<li><img src="productos/mampara.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Mampara de cuadrícula</b><a href="https://www.promart.pe/mampara-de-ducha-fija-estilo-black-frame-195-x-90-cm-1001261303/p" target="_blank" rel="noopener">Mampara de Ducha Fija Estilo Black Frame 195 x 90 cm</a><small>Promart, vende RONDINELLI STORE. Mide 90 cm; el plano tiene 80 cm de ducha</small></div><p><b>S/ 495.00</b><small></small></p></li>
+<li><img src="productos/riel.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Riel de la puerta corrediza</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/143240899/KIT-PUERTA-GRANERO" target="_blank" rel="noopener">Kit Puerta Granero.</a><small>Sodimac</small></div><p><b>S/ 229.90</b><small></small></p></li>
+</ul></section>
+<section><h3>Dormitorio y barra<span>S/ 2.043.25</span></h3><ul><li><img src="productos/tarima.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Base de cama 2 plazas</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/130548230/Box-Tarima-reforzado-y-acolchado-2-Plz-Beige-Patas-instaladas" target="_blank" rel="noopener">Box Tarima reforzado y acolchado 2 Plz - Beige / Patas instaladas</a><small>Sodimac, vende Muebles Macrumo. Sin colchón</small></div><p><b>S/ 249.00</b><small></small></p></li>
+<li><img src="productos/aplique.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Lámparas de pared</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/153855801/policarbonato" target="_blank" rel="noopener">Aplique de Pared AURA LED Negro</a><small>Sodimac</small></div><p><b>S/ 119.80</b><small>2  × 59.90</small></p></li>
+<li><img src="productos/alfombra.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Alfombra</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/136733327/alfombra-rewind-160x230-cm-natural-dorado" target="_blank" rel="noopener">Alfombra Rewind 160x230 cm Natural Dorado</a><small>Sodimac</small></div><p><b>S/ 119.90</b><small></small></p></li>
+<li><img src="productos/manta.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Manta</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/146712728/sb-manta-tejido-130x160-beige" target="_blank" rel="noopener">Manta Tejido 130 x 160 Beige</a><small>Sodimac</small></div><p><b>S/ 20.93</b><small></small></p></li>
+<li><img src="productos/cuadro.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Cuadro</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/153558712/cuadro-decorativo-abstracto-sand-90x120-cm" target="_blank" rel="noopener">Cuadro Decorativo Abstracto Sand 90x120 cm</a><small>Sodimac</small></div><p><b>S/ 55.92</b><small></small></p></li>
+<li><img src="productos/banco.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Bancos de la barra</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/124314322/Banco-Bar-Vintage-Wood-Negro-Natural" target="_blank" rel="noopener">Banco Bar Vintage Wood Negro/Natural</a><small>Sodimac. Es lo más caro por unidad; conviene buscar similar</small></div><p><b>S/ 1.198.00</b><small>2  × 599.00</small></p></li>
+<li><img src="productos/colgante.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Lámpara colgante</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/138328560/lampara-colgante-carola-dorado" target="_blank" rel="noopener">Lámpara Colgante de Techo 1 Luz Carola Natural</a><small>Sodimac</small></div><p><b>S/ 129.90</b><small></small></p></li>
+<li><img src="productos/roller.jpg" alt="" loading="lazy" width="64" height="64"><div><b>Cortina enrollable</b><a href="https://www.sodimac.com.pe/sodimac-pe/articulo/113315180/cortina-roller-black-out-120x250cm-beige" target="_blank" rel="noopener">Cortina Roller Black Out 120x250cm Beige</a><small>Sodimac. La ventana mide 2.40 m</small></div><p><b>S/ 149.80</b><small>2  × 74.90</small></p></li>
+</ul></section>
+
+<p style="margin-top:20px">No están en la suma: colchón, ropa de cama, cojines, menaje, plafones y tomacorrientes.</p></div></dialog>
+<script>window.FOTO={};</script><script src="fondo.js"></script><script src="recorrido.js"></script>
+</body></html>
